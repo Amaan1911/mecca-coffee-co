@@ -51,6 +51,11 @@ html {
   font-size: 16px;
 }
 
+html,
+body {
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -295,7 +300,6 @@ h1, h2, h3, h4, .font-serif {
   object-fit: cover;
   object-position: center;
   opacity: 0.42;
-  transform: scale(1.03);
 }
 
 .hero-bg::after {
@@ -505,7 +509,12 @@ h1, h2, h3, h4, .font-serif {
   transform: scale(1.05);
 }
 
-.offering-body {
+.offering-html,
+body {
+  overflow-x: hidden;
+}
+
+body {
   padding: 1.75rem;
   display: flex;
   flex-direction: column;
@@ -989,7 +998,7 @@ h1, h2, h3, h4, .font-serif {
   .pricing-grid,
   .footer-grid,
   .menu-panel.is-active {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .pillars-grid {
@@ -998,7 +1007,17 @@ h1, h2, h3, h4, .font-serif {
 
   .locations-grid,
   .audit-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .location-card,
+  .offering-card,
+  .order-box,
+  .story-quote,
+  .pricing-card,
+  .audit-card {
+    min-width: 0;
+    max-width: 100%;
   }
 }
 
@@ -1007,26 +1026,102 @@ h1, h2, h3, h4, .font-serif {
     padding-inline: 1.25rem;
   }
 
+  .nav-inner {
+    height: 70px;
+    gap: 0.75rem;
+  }
+
+  .brand {
+    gap: 0.6rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .brand-logo {
+    height: 42px;
+  }
+
+  .brand-name {
+    font-size: 1.2rem;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
+
   .nav-links,
-  .nav-phone {
+  .nav-phone,
+  .nav-actions .btn-primary {
     display: none;
   }
 
   .mobile-toggle {
     display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
   }
 
   .nav-links.is-open {
     display: flex;
     flex-direction: column;
     position: absolute;
-    top: 82px;
+    top: 70px;
     left: 0;
     right: 0;
     background-color: var(--bg-cream);
     padding: 1.5rem;
     border-bottom: 1px solid var(--hairline-light);
+    box-shadow: var(--shadow-soft);
     gap: 1rem;
+  }
+
+  .hero-luxury {
+    min-height: auto;
+    padding-block: 3.25rem 3.5rem;
+  }
+
+  .hero-content {
+    gap: 2.25rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 8.5vw, 3.25rem);
+    margin-bottom: 1rem;
+  }
+
+  .hero-lead {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-aside-card {
+    padding: 1.35rem;
+    gap: 0.9rem;
+  }
+
+  .hero-aside-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .hero-aside-row strong {
+    text-align: left;
+    font-size: 1.2rem;
+  }
+
+  .section {
+    padding-block: 3.75rem;
+  }
+
+  .section-header-split {
+    margin-bottom: 2.25rem;
+    gap: 1.25rem;
   }
 
   .pillars-grid {
@@ -1048,10 +1143,89 @@ h1, h2, h3, h4, .font-serif {
   .menu-tabs {
     display: flex;
     flex-wrap: wrap;
+    width: 100%;
+    gap: 0.35rem;
     border-radius: var(--radius-md);
   }
 
-  .order-box {
+  .menu-tab {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  .tasting-row {
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-block: 1.1rem;
+  }
+
+  .story-quote {
     padding: 1.75rem;
+  }
+
+  .story-author {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .location-card {
+    padding: 1.5rem;
+    gap: 1.15rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .location-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .status-pill {
+    white-space: normal;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .detail-value {
+    text-align: left;
+  }
+
+  .status-pill {
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  .location-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .order-box {
+    padding: 1.5rem;
+    gap: 2rem;
+  }
+
+  .contact-item {
+    padding: 0.9rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-actions .btn-primary {
+    display: none;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
   }
 }
